@@ -6,6 +6,12 @@ All notable changes to this project are documented here. The format is based on
 
 ## 1.5.0
 
+### Updated
+
+- Updated go version to 1.27.5
+
+## 1.5.0
+
 ### Added
 
 - The Ciena `ntp show` table colorizes enabled servers' Admin State green, and
