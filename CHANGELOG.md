@@ -9,6 +9,7 @@ All notable changes to this project are documented here. The format is based on
 ### Updated
 
 - Support newer Ciena software versions' "ptp show"
+- Support Ciena 'interface show' command
 
 ## 1.5.0
 

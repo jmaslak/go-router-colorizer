@@ -53,6 +53,13 @@ var cienaRules = []rule{
 	group(`^(\|[^|]+\|[^|]+\|[^|]+\|)( Up )(\s*\|\s*`+cienaMAC+`\s*\|[^\n]*)$`, "", green, ""),
 	group(`^(\|[^|]+\|[^|]+\|[^|]+\|)( [^|]+)(\|\s*`+cienaMAC+`\s*\|[^\n]*)$`, "", red, ""),
 
+	// "interface show", the INTERFACES MANAGEMENT table: Name | Admin State |
+	// Oper State | Port. Only the exact state pairs below are colorized; a
+	// row whose states are anything else is left alone.
+	alternate(`^`+cienaBar+cienaCell+cienaBar+`( Enabled\s+)`+cienaBar+`( Up\s+)`+cienaBar+cienaCell+cienaBar+`$`, green),
+	alternate(`^`+cienaBar+cienaCell+cienaBar+`( Enabled\s+)`+cienaBar+`( Down\s+)`+cienaBar+cienaCell+cienaBar+`$`, red),
+	alternate(`^`+cienaBar+cienaCell+cienaBar+`( Disabled\s+)`+cienaBar+`( Down\s+)`+cienaBar+cienaCell+cienaBar+`$`, orange),
+
 	// "ntp show": IP Address | Host Name | Auth | Config State | Admin State |
 	// Oper State | Server State | Server Condition | Auth State | Offset (ms).
 	// The column count and the numeric offset identify the table. An enabled

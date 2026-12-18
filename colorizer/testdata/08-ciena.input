@@ -729,3 +729,27 @@ Welcome to Waveserver CLI!
 | 3/10  | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
 | 3/11  | Dis | Dis  | 100GE        |                   |         |N/A                      | Down  | Dis  | 100GE        |                   |         |N/A                      |
 +-------+-----+------+--------------+-------------------+---------+-------------------------+-------+------+--------------+-------------------+---------+-------------------------+
+ciena# interface show
++--------------- INTERFACES MANAGEMENT --------------+
+|              |   Admin    |  Oper   |              |
+|   Name       |   State    |  State  |     Port     |
++--------------+------------+---------+--------------+
+| local        | Enabled    | Up      |              |
+| if0-ilan-1   | Disabled   | Down    | ifp0-ilan-1  |
+| if0-ilan-2   | Disabled   | Down    | ifp0-ilan-2  |
+| if0-1-11     | Enabled    | Up      | ifp0-1-11    |
+| if0-2-1      | Enabled    | Up      | ifp0-2-1     |
+| if0-3-1      | Enabled    | Up      | ifp0-3-1     |
+| if0-3-2      | Enabled    | Down    | ifp0-3-2     |
++--------------+------------+---------+--------------+
+
++----------------- CHASSIS TCP/IP STATE -------------------------+
+| Parameter         | Value                                      |
++-------------------+--------------------------------------------+
+| IPv4 Address      | 10.10.10.10/25                             |
+| IPv6 Address      | fe80::d6b7:abcd:ef01:2345/64               |
+| IPv4 Gateway(User)| 10.10.10.1                                 |
+| IPv4 Gateway(Oper)| 10.10.10.1                                 |
+| IPv6 Gateway      |                                            |
++-------------------+--------------------------------------------+
+ciena# exit
