@@ -279,7 +279,7 @@ so it never changes what a live session feels like. The Perl output no longer
 matches byte for byte, because the rule sets have evolved separately: the two
 disagree on 124 of the capture's 2,087 lines.
 
-Per line, the time still goes mostly into deciding which of the 152 rule
+Per line, the time still goes mostly into deciding which of the 167 rule
 patterns apply, but a line reaches `regexp` only for the few that could match
 it. Each rule carries a necessary condition for its pattern, derived from the
 pattern itself: the text a match must begin the line with, and the text it must

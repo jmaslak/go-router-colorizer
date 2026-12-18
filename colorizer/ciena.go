@@ -3,6 +3,8 @@
 
 package colorizer
 
+import "strings"
+
 // Column fragments for the tabular output of the Ciena CLI, where every row is
 // bounded and separated by "|" characters:
 //
@@ -139,17 +141,18 @@ var cienaRules = []rule{
 
 	whole(`^(SHELL \S+ FAILURE[^\n]+)$`, red),
 
-	// "ptp show". These rows are wider than the terminal, so the pattern is
+	// "ptp show". The older firmware reports five admin and five
+	// operational columns; newer firmware adds a "Bit/Baud/Type/Const"
+	// column to each half. Both layouts share the same rules: green when
+	// enabled and up, red when enabled and anything else, orange when
+	// disabled. These rows are wider than the terminal, so the pattern is
 	// not anchored at the end of the line.
-	alternate(`^`+cienaBar+cienaCell+cienaBar+`( Ena )`+cienaBar+cienaCell+cienaBar+cienaCell+
-		cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+`(Up\s+)`+cienaBar+cienaCell+
-		cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+cienaBar, green),
-	alternate(`^`+cienaBar+cienaCell+cienaBar+`( Ena )`+cienaBar+cienaCell+cienaBar+cienaCell+
-		cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+
-		cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+cienaBar, red),
-	alternate(`^`+cienaBar+cienaCell+cienaBar+`( Dis )`+cienaBar+cienaCell+cienaBar+cienaCell+
-		cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+
-		cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+cienaCell+cienaBar, orange),
+	alternate(cienaPTPRow(`( Ena )`, `(\s?Up\s+)`, 5), green),
+	alternate(cienaPTPRow(`( Ena )`, cienaCell, 5), red),
+	alternate(cienaPTPRow(`( Dis )`, cienaCell, 5), orange),
+	alternate(cienaPTPRow(`( Ena )`, `(\s?Up\s+)`, 4), green),
+	alternate(cienaPTPRow(`( Ena )`, cienaCell, 4), red),
+	alternate(cienaPTPRow(`( Dis )`, cienaCell, 4), orange),
 
 	// "module show".
 	alternate(`^`+cienaBar+cienaCell+cienaBar+cienaCell+cienaBar+`( Enabled \s+)`+cienaBar+cienaCell+
@@ -179,6 +182,15 @@ var cienaRules = []rule{
 
 	// Refusing an operation because a prerequisite is still enabled.
 	whole(`^(ERROR: .*disabled)$`, red),
+}
+
+// cienaPTPRow matches a "ptp show" row: the PTP column, the admin state
+// cell admin, cols more admin columns, the operational state cell oper, and
+// cols more operational columns. Every column is its own submatch, between
+// the submatches for the bars around it, as alternate expects.
+func cienaPTPRow(admin, oper string, cols int) string {
+	rest := strings.Repeat(cienaBar+cienaCell, cols)
+	return `^` + cienaBar + cienaCell + cienaBar + admin + rest + cienaBar + oper + rest + cienaBar
 }
 
 // cienaSeverity matches the severity column of "alarm show", padded however

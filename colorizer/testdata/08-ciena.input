@@ -566,6 +566,7 @@ xxxxx.xxxxxx$ ptp show
 |2/4    | Ena |Dis | 100GE        |                      |          |Up     |Dis | 100GE        |                      |          |
 |2/5    | Ena |Dis | 100GE        |                      |          |Up     |Dis | 100GE        |                      |          |
 |2/6    | Ena |Dis | 100GE        |                      |          |Up     |Dis | 100GE        |                      |          |
+|2/7    | Dis |Dis | 100GE        |                      |          |Down   |Dis | 100GE        |                      |          |
 |3/1    | Ena |Ena | 56-400       | Standard             | 194200.0 |Up     |Ena | 56-400       | Standard             | 194200.0 |
 |3/3    | Ena |Dis | 100GE        |                      |          |Up     |Dis | 100GE        |                      |          |
 |3/4    | Ena |Dis | 100GE        |                      |          |Up     |Dis | 100GE        |                      |          |
@@ -685,3 +686,46 @@ wdm03*$ chassis power show
 |192.0.2.5                              |192.0.2.5                              |None         |user     |Dis  |Down |Unrch |Reject   |None |   0.000|
 |192.0.2.6                              |192.0.2.6                              |None         |user     |Dis  |Down |Reach |Reject   |None |   0.000|
 +---------------------------------------+---------------------------------------+-------------+---------+-----+-----+------+---------+-----+--------+
+Welcome to Waveserver CLI!
+ciena# ptp show
++---------------------------------------------------------------------------------- PTP STATUS SUMMARY ---------------------------------------------------------------------------+
+|                         Admin Configuration                                               |                                  Operational Status                                 |
++-------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------+
+|       |     |      |              |                   |         |Bit /Baud /Type /Const   |       |      |              |                   |         |Bit /Baud /Type /Const   |
+|  PTP  |State| FEC  |  XCVR Mode   |       LOM         |Freq(GHz)|Gbps/GBaud/     /        | State | FEC  |  XCVR Mode   |       LOM         |Freq(GHz)|Gbps/GBaud/     /        |
++-------+-----+------+--------------+-------------------+---------+-------------------------+-------+------+--------------+-------------------+---------+-------------------------+
+| 1/1   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Up    | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/2   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Up    | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/3   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Up    | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/4   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Up    | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/5   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Flt   | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/6   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Flt   | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/7   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Flt   | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/8   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Flt   | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/9   | Ena | N/A  | OCH          |N/A                |         |N/A                      | Flt   | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/10  | Ena | N/A  | OCH          |N/A                |         |N/A                      | Flt   | N/A  | OCH          |N/A                |         |N/A                      |
+| 1/11  | Ena | N/A  | OSC          |N/A                |         |N/A                      | Up    | N/A  | OSC          |N/A                |         |N/A                      |
+| 1/12  | Ena | N/A  | OSC-ADD-DROP |N/A                |         |N/A                      | Up    | N/A  | OSC-ADD-DROP |N/A                |         |N/A                      |
+| 1/13  | Ena | N/A  | OTM          |N/A                |         |N/A                      | Up    | N/A  | OTM          |N/A                |         |N/A                      |
+| 2/1   | Ena | Ena  | 56-400       |Standard           | 194800.0|400 /56.0 /OTN  /0       | Up    | Ena  | 56-400       |Standard           | 194800.0|400 /56.0 /     /        |
+| 2/2   | Ena | Ena  | 56-400       |Standard           | 194500.0|400 /56.0 /OTN  /0       | Up    | Ena  | 56-400       |Standard           | 194500.0|400 /56.0 /     /        |
+| 2/3   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/4   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/5   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/6   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/7   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/8   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/9   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 2/10  | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/1   | Ena | Ena  | 56-400       |Standard           | 194200.0|400 /56.0 /OTN  /0       | Up    | Ena  | 56-400       |Standard           | 194200.0|400 /56.0 /     /        |
+| 3/2   | Ena | Ena  | 56-400       |Standard           | 193900.0|400 /56.0 /OTN  /0       | Up    | Ena  | 56-400       |Standard           | 193900.0|400 /56.0 /     /        |
+| 3/3   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/4   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/5   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/6   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/7   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/8   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/9   | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/10  | Ena | Dis  | 100GE        |                   |         |N/A                      | Up    | Dis  | 100GE        |                   |         |N/A                      |
+| 3/11  | Dis | Dis  | 100GE        |                   |         |N/A                      | Down  | Dis  | 100GE        |                   |         |N/A                      |
++-------+-----+------+--------------+-------------------+---------+-------------------------+-------+------+--------------+-------------------+---------+-------------------------+
